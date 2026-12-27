@@ -2,6 +2,9 @@
 
 **Tagline:** *Your friendly guide to using your smartphone safely.*
 
+- **Live Website:** https://kernel-ux.github.io/phone-saathi/
+- **GitHub Repository:** https://github.com/kernel-ux/phone-saathi
+
 Phone Saathi is an accessible, interactive digital learning and scam-awareness web application designed for senior citizens—particularly older adults in India who are learning smartphones—and the family members supporting them.
 
 > **Safety & Privacy First:** Phone Saathi runs completely in the browser with no backend, no user registration, no tracking, and no real financial endpoints. It never asks for real OTPs, UPI PINs, banking passwords, or personal credentials.

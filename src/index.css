@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/700.css";
+@import "@fontsource/noto-sans-kannada/400.css";
+@import "@fontsource/noto-sans-kannada/700.css";
+
+:root {
+  --ps-bg: #faf7f2;
+  --ps-surface: #ffffff;
+  --ps-surface-alt: #f2ece1;
+  --ps-surface-teal: #e6f4f1;
+  --ps-surface-amber: #fef5e2;
+  --ps-surface-red: #fdeaea;
+  --ps-surface-green: #e7f6ec;
+
+  --ps-text: #182230;
+  --ps-text-muted: #425066;
+  --ps-primary: #0f5c5b;
+  --ps-primary-hover: #0a4544;
+  --ps-primary-text: #ffffff;
+
+  --ps-accent: #9a4a04;
+  --ps-accent-bg: #fef3c7;
+  --ps-success: #145a32;
+  --ps-danger: #991b1b;
+  --ps-border: #cbd5e1;
+  --ps-border-strong: #64748b;
+  --ps-focus: #b45309;
+
+  --ps-font-size-base: 18px;
+}
+
+html {
+  font-size: var(--ps-font-size-base);
+  scroll-behavior: smooth;
+}
+
+html[data-text-size="normal"] {
+  --ps-font-size-base: 18px;
+}
+
+html[data-text-size="large"] {
+  --ps-font-size-base: 20.5px;
+}
+
+html[data-text-size="xlarge"] {
+  --ps-font-size-base: 23px;
+}
+
+html[data-high-contrast="true"] {
+  --ps-bg: #ffffff;
+  --ps-surface: #ffffff;
+  --ps-surface-alt: #f5f5f5;
+  --ps-surface-teal: #e8f7f7;
+  --ps-surface-amber: #fff8cc;
+  --ps-surface-red: #ffe5e5;
+  --ps-surface-green: #e6ffe6;
+
+  --ps-text: #000000;
+  --ps-text-muted: #111111;
+  --ps-primary: #003d3b;
+  --ps-primary-hover: #002625;
+  --ps-primary-text: #ffffff;
+
+  --ps-accent: #5c2800;
+  --ps-accent-bg: #ffeb80;
+  --ps-success: #004d1a;
+  --ps-danger: #8b0000;
+  --ps-border: #000000;
+  --ps-border-strong: #000000;
+  --ps-focus: #0000ff;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ps-bg);
+  color: var(--ps-text);
+  font-family:
+    "Atkinson Hyperlegible",
+    "Noto Sans Devanagari",
+    "Noto Sans Kannada",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Clear, unmistakable keyboard focus indicators */
+:focus-visible {
+  outline: 3px solid var(--ps-focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Skip link for screen readers and keyboard users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--ps-primary);
+  color: var(--ps-primary-text);
+  padding: 0.9rem 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0 0 0.75rem 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Respect reduced motion (system preference OR user toggle) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-reduced-motion="true"] {
+  scroll-behavior: auto;
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* High contrast border helpers */
+html[data-high-contrast="true"] .ps-card {
+  border-width: 2px;
+  border-color: #000000;
+}
+
+@layer components {
+  .ps-card {
+    background-color: var(--ps-surface);
+    border: 1.5px solid var(--ps-border);
+    border-radius: 1.15rem;
+    box-shadow: 0 2px 8px rgba(24, 34, 48, 0.05);
+  }
+
+  .ps-btn-primary {
+    background-color: var(--ps-primary);
+    color: var(--ps-primary-text);
+    min-height: 48px;
+    padding: 0.75rem 1.35rem;
+    border-radius: 0.85rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 120ms ease;
+  }
+
+  .ps-btn-primary:hover {
+    background-color: var(--ps-primary-hover);
+  }
+
+  .ps-btn-secondary {
+    background-color: var(--ps-surface);
+    color: var(--ps-text);
+    min-height: 48px;
+    padding: 0.75rem 1.35rem;
+    border-radius: 0.85rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border: 2px solid var(--ps-border-strong);
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+
+  .ps-btn-secondary:hover {
+    background-color: var(--ps-surface-alt);
+  }
+}
+
+@keyframes ps-pulse-ring {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(217, 119, 6, 0.15);
+  }
+}
+
+.ps-sim-highlight {
+  animation: ps-pulse-ring 1.8s infinite;
+  outline: 3px solid #d97706 !important;
+  outline-offset: 2px;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
